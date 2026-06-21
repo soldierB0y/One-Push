@@ -184,7 +184,12 @@ export default function EditTransactionScreen() {
           >
             <ThemedText style={styles.currencySymbol}>$</ThemedText>
             <TextInput
-              style={styles.input}
+              style={[
+                styles.input,
+                {
+                  color: colorScheme === 'dark' ? '#FFF' : '#000',
+                },
+              ]}
               placeholder="0.00"
               placeholderTextColor={colorScheme === 'dark' ? '#666' : '#999'}
               keyboardType="decimal-pad"
@@ -213,7 +218,12 @@ export default function EditTransactionScreen() {
               selectedValue={category}
               onValueChange={setCategory}
               enabled={!saving}
-              style={styles.picker}
+              style={[
+                styles.picker,
+                {
+                  color: colorScheme === 'dark' ? '#FFF' : '#000',
+                },
+              ]}
             >
               {categories.map(cat => (
                 <Picker.Item key={cat} label={cat} value={cat} />
@@ -238,7 +248,13 @@ export default function EditTransactionScreen() {
             ]}
           >
             <TextInput
-              style={[styles.input, { flex: 1 }]}
+              style={[
+                styles.input,
+                { flex: 1 },
+                {
+                  color: colorScheme === 'dark' ? '#FFF' : '#000',
+                },
+              ]}
               placeholder="Añade notas..."
               placeholderTextColor={colorScheme === 'dark' ? '#666' : '#999'}
               value={description}

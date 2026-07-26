@@ -65,7 +65,7 @@ export default function AddIncomeScreen() {
         date: date.toISOString(),
       });
       Alert.alert('Éxito', 'Ingreso agregado correctamente');
-      router.back();
+      router.push('/transactions');
     } catch (error) {
       console.error('Error adding income:', error);
       Alert.alert('Error', 'No se pudo agregar el ingreso');
@@ -101,7 +101,7 @@ export default function AddIncomeScreen() {
           >
             <ThemedText style={styles.currencySymbol}>$</ThemedText>
             <TextInput
-              style={styles.input}
+              style={[styles.input, { color: colorScheme === 'dark' ? '#FFF' : '#000' }]}
               placeholder="0.00"
               placeholderTextColor={colorScheme === 'dark' ? '#666' : '#999'}
               keyboardType="decimal-pad"
@@ -155,7 +155,7 @@ export default function AddIncomeScreen() {
             ]}
           >
             <TextInput
-              style={[styles.input, { flex: 1 }]}
+              style={[styles.input, { flex: 1, color: colorScheme === 'dark' ? '#FFF' : '#000' }]}
               placeholder="Añade notas sobre este ingreso..."
               placeholderTextColor={colorScheme === 'dark' ? '#666' : '#999'}
               value={description}
@@ -230,6 +230,7 @@ export default function AddIncomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingTop: 60,
   },
   header: {
     flexDirection: 'row',

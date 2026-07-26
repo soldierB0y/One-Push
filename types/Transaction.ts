@@ -38,3 +38,34 @@ export interface CategorySummary {
   percentage: number;
   transactions: number;
 }
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  createdAt: string;
+}
+
+export type RecurringFrequency = 'daily' | 'weekly' | 'monthly' | 'yearly';
+
+export interface RecurringExpense {
+  id: string;
+  category: string;
+  amount: number;
+  description: string;
+  frequency: RecurringFrequency;
+  dayOfMonth?: number;
+  dayOfWeek?: number;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface RecurringExpenseInput {
+  category: string;
+  amount: number;
+  description: string;
+  frequency: RecurringFrequency;
+  dayOfMonth?: number;
+  dayOfWeek?: number;
+}

@@ -13,7 +13,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import database from '@/services/DatabaseService';
 import analyticsService from '@/services/AnalyticsService';
-import { Transaction } from '@/types/Transaction';
+import { Transaction, TransactionType } from '@/types/Transaction';
 import { format, parseISO } from 'date-fns';
 import { es } from 'date-fns/locale';
 
@@ -29,6 +29,7 @@ export default function HomeScreen() {
   const [recentTransactions, setRecentTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(false);
   const [initialized, setInitialized] = useState(false);
+  const [recurringProcessed, setRecurringProcessed] = useState(0);
 
   // Initialize database
   useEffect(() => {
@@ -36,6 +37,7 @@ export default function HomeScreen() {
       try {
         await database.initialize();
         setInitialized(true);
+        await processRecurringExpenses();
         await loadData();
       } catch (error) {
         console.error('Failed to initialize database:', error);
@@ -63,6 +65,33 @@ export default function HomeScreen() {
       console.error('Error loading data:', error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const processRecurringExpenses = async () => {
+    try {
+      const dueExpenses = await database.getDueRecurringExpenses();
+      if (dueExpenses.length === 0) return;
+
+      const today = new Date().toISOString();
+      let count = 0;
+
+      for (const expense of dueExpenses) {
+        await database.addTransaction({
+          type: TransactionType.EXPENSE,
+          amount: expense.amount,
+          category: expense.category,
+          description: expense.description || `Gasto recurrente: ${expense.category}`,
+          date: today,
+        });
+        count++;
+      }
+
+      if (count > 0) {
+        setRecurringProcessed(count);
+      }
+    } catch (error) {
+      console.error('Error processing recurring expenses:', error);
     }
   };
 
@@ -137,6 +166,23 @@ export default function HomeScreen() {
             />
           </View>
         </View>
+
+        {/* Recurring Expenses Processed Indicator */}
+        {recurringProcessed > 0 && (
+          <View
+            style={[
+              styles.recurringBanner,
+              {
+                backgroundColor: colorScheme === 'dark' ? '#1B3A1B' : '#E8F5E9',
+              },
+            ]}
+          >
+            <Ionicons name="repeat" size={20} color="#4CAF50" />
+            <ThemedText style={styles.recurringBannerText}>
+              {recurringProcessed} gasto{recurringProcessed !== 1 ? 's' : ''} recurrente{recurringProcessed !== 1 ? 's' : ''} registrado{recurringProcessed !== 1 ? 's' : ''} hoy
+            </ThemedText>
+          </View>
+        )}
 
         {/* Quick Actions */}
         <View style={styles.section}>
@@ -328,6 +374,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingTop: 60,
   },
   header: {
     flexDirection: 'row',
@@ -468,6 +515,21 @@ const styles = StyleSheet.create({
   },
   analyzeButtonText: {
     color: 'white',
+    fontWeight: '600',
+  },
+  recurringBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 20,
+    marginBottom: 20,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderRadius: 10,
+    gap: 10,
+  },
+  recurringBannerText: {
+    fontSize: 14,
+    color: '#4CAF50',
     fontWeight: '600',
   },
 });

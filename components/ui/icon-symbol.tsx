@@ -18,6 +18,10 @@ const MAPPING = {
   'paperplane.fill': 'send',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
+  'brain.head.profile': 'psychology',
+  'repeat': 'repeat',
+  'list.bullet': 'list',
+  'chart.bar.fill': 'bar-chart',
 } as IconMapping;
 
 /**

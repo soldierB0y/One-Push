@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "buildNumber": 1,
+  "version": "1.1.0",
+  "buildNumber": 2,
   "updateUrl": "https://github.com/jeffersonRBatistaV/One-Push/releases/latest",
   "changelog": "Versión inicial",
   "mandatory": false

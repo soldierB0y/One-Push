@@ -62,7 +62,7 @@ git commit -m "chore: release v$NEW_VERSION (build $NEW_BUILD)"
 git tag -a "v$NEW_VERSION" -m "Release v$NEW_VERSION"
 
 # Push
-git push origin main
+git push origin master
 git push origin "v$NEW_VERSION"
 
 echo "✅ Changes pushed to repository"
@@ -79,7 +79,7 @@ if command -v gh &> /dev/null; then
 
 ### Installation
 Download the latest build from the releases page or update through the app." \
-    --target main
+    --target master
   echo "✅ GitHub release created: $REPO_URL/releases/tag/v$NEW_VERSION"
 else
   echo "⚠️  GitHub CLI (gh) not installed. Create release manually at:"
